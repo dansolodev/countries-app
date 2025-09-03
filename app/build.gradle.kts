@@ -27,6 +27,10 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            buildConfigField(type = "String", name = "COUNTRIES_BASE_URL", value = "\"https://restcountries.com\"")
+        }
+        debug {
+            buildConfigField(type = "String", name = "COUNTRIES_BASE_URL", value = "\"https://restcountries.com\"")
         }
     }
     compileOptions {
@@ -38,6 +42,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
