@@ -1,4 +1,4 @@
-package com.fs.countriesapp.model
+package com.fs.countriesapp.data.model
 
 import com.google.gson.annotations.SerializedName
 

@@ -1,6 +1,7 @@
 package com.fs.countriesapp.di
 
 import com.fs.countriesapp.BuildConfig
+import com.fs.countriesapp.data.remote.CountriesServiceApi
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -29,6 +30,14 @@ object AppModule {
             .baseUrl(BuildConfig.COUNTRIES_BASE_URL)
             .addConverterFactory(GsonConverterFactory.create())
             .build()
+    }
+
+    @Singleton
+    @Provides
+    fun providesCountriesServiceApi(
+        retrofit: Retrofit
+    ): CountriesServiceApi {
+        return retrofit.create(CountriesServiceApi::class.java)
     }
 
 }
