@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.fs.countriesapp.data.repository.CountriesRemoteRepository
 import com.fs.countriesapp.ui.countries.model.CountriesState
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
@@ -30,7 +31,7 @@ class CountriesViewModel @Inject constructor(
                 _countriesState.update { CountriesState.Loading }
             }
             .onEach { countries ->
-                _countriesState.update { CountriesState.Success(countries = countries) }
+                _countriesState.update { CountriesState.Success(countries = countries.toImmutableList()) }
             }
             .catch {
                 _countriesState.update { CountriesState.Error }

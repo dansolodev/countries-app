@@ -30,12 +30,13 @@ import com.fs.countriesapp.ui.components.CountryItemComponent
 import com.fs.countriesapp.ui.countries.model.CountriesState
 import com.fs.countriesapp.ui.theme.CountriesAppTheme
 import com.fs.countriesapp.ui.theme.Typography
+import kotlinx.collections.immutable.persistentListOf
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CountriesScreen(
     state: CountriesState,
-    onCountrySelected: (String, String) -> Unit,
+    onCountrySelected: (CountryModel) -> Unit,
     modifier: Modifier = Modifier
 ) {
     Scaffold(
@@ -85,7 +86,7 @@ fun CountriesScreen(
                                     country.population
                                 ),
                                 modifier = Modifier.clickable {
-                                    onCountrySelected(country.flagPng, country.nameOfficial)
+                                    onCountrySelected(country)
                                 },
                                 hasDivider = index != countries.size - 1
                             )
@@ -103,7 +104,7 @@ private fun CountriesScreenPreview() {
     CountriesAppTheme {
         CountriesScreen(
             state = CountriesState.Success(
-                countries = listOf(
+                countries = persistentListOf(
                     CountryModel(
                         flagPng = "https://flagcdn.com/w320/jm.png",
                         flagSvg = "https://flagcdn.com/w320/jm.png",
@@ -120,7 +121,7 @@ private fun CountriesScreenPreview() {
                     )
                 )
             ),
-            onCountrySelected = { _, _ -> }
+            onCountrySelected = { }
         )
     }
 }

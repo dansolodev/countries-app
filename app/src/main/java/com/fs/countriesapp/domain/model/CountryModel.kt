@@ -1,5 +1,8 @@
 package com.fs.countriesapp.domain.model
 
+import androidx.compose.runtime.Immutable
+
+@Immutable
 data class CountryModel(
     val flagPng: String,
     val flagSvg: String,

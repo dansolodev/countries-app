@@ -24,6 +24,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.fs.countriesapp.R
+import com.fs.countriesapp.domain.model.CountryModel
 import com.fs.countriesapp.ui.theme.CountriesAppTheme
 import com.fs.countriesapp.ui.theme.Typography
 
@@ -31,8 +32,7 @@ import com.fs.countriesapp.ui.theme.Typography
 @Composable
 fun CountryDetailScreen(
     onBackPressed: () -> Unit,
-    imageUrl: String,
-    officialName: String,
+    countryModel: CountryModel,
     modifier: Modifier = Modifier
 ) {
     Scaffold(
@@ -72,14 +72,17 @@ fun CountryDetailScreen(
         ) {
 
             AsyncImage(
-                model = imageUrl,
-                contentDescription = stringResource(R.string.cd_flag_image_name, officialName),
+                model = countryModel.flagPng,
+                contentDescription = stringResource(
+                    R.string.cd_flag_image_name,
+                    countryModel.nameOfficial
+                ),
                 modifier = Modifier
                     .aspectRatio(ratio = 1f)
                     .padding(all = 16.dp)
             )
             Text(
-                text = officialName,
+                text = countryModel.nameOfficial,
                 maxLines = 3,
                 overflow = TextOverflow.Ellipsis,
                 style = Typography.headlineLarge
@@ -97,8 +100,13 @@ private fun CountryDetailScreenPreview() {
     CountriesAppTheme {
         CountryDetailScreen(
             onBackPressed = {},
-            imageUrl = "https://flagcdn.com/w320/jm.png",
-            officialName = "México"
+            countryModel = CountryModel(
+                flagPng = "https://flagcdn.com/w320/jm.png",
+                flagSvg = "https://flagcdn.com/w320/jm.png",
+                nameCommon = "México",
+                nameOfficial = "México",
+                population = "190000"
+            )
         )
     }
 }
