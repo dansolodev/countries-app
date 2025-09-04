@@ -72,7 +72,7 @@ fun CountriesScreen(state: CountriesState, modifier: Modifier = Modifier) {
                         itemsIndexed(countries) { index, country ->
                             CountryItemComponent(
                                 imageUrl = country.flagPng,
-                                name = country.nameOfficial,
+                                name = country.nameCommon,
                                 detail = stringResource(
                                     id = R.string.population_label,
                                     country.population

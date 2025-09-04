@@ -24,7 +24,7 @@ class CountriesRemoteRepository @Inject constructor(
                 nameOfficial = countryResponse.name?.official.orEmpty(),
                 population = countryResponse.population.toString()
             )
-        }.sortedBy { it.nameOfficial }
+        }.sortedBy { it.nameCommon }
 
         emit(countries)
     }.catch { exception ->
