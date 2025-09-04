@@ -1,6 +1,7 @@
 package com.fs.countriesapp.ui.countries
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -32,7 +33,11 @@ import com.fs.countriesapp.ui.theme.Typography
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun CountriesScreen(state: CountriesState, modifier: Modifier = Modifier) {
+fun CountriesScreen(
+    state: CountriesState,
+    onCountrySelected: (String, String) -> Unit,
+    modifier: Modifier = Modifier
+) {
     Scaffold(
         modifier = modifier,
         topBar = {
@@ -44,7 +49,9 @@ fun CountriesScreen(state: CountriesState, modifier: Modifier = Modifier) {
                     Icon(
                         painter = painterResource(id = R.drawable.world_icon),
                         contentDescription = stringResource(id = R.string.app_name),
-                        modifier = Modifier.size(40.dp).padding(4.dp)
+                        modifier = Modifier
+                            .size(40.dp)
+                            .padding(4.dp)
                     )
                 }
             )
@@ -77,6 +84,9 @@ fun CountriesScreen(state: CountriesState, modifier: Modifier = Modifier) {
                                     id = R.string.population_label,
                                     country.population
                                 ),
+                                modifier = Modifier.clickable {
+                                    onCountrySelected(country.flagPng, country.nameOfficial)
+                                },
                                 hasDivider = index != countries.size - 1
                             )
                         }
@@ -109,7 +119,8 @@ private fun CountriesScreenPreview() {
                         population = "65432"
                     )
                 )
-            )
+            ),
+            onCountrySelected = { _, _ -> }
         )
     }
 }

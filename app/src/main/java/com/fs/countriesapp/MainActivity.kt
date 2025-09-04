@@ -24,7 +24,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             val state by viewModel.countriesState.collectAsState()
             CountriesAppTheme {
-                CountriesScreen(state = state)
+                CountriesScreen(state = state, onCountrySelected = { imageUrl, name -> })
             }
         }
     }
