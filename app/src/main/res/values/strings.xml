@@ -3,4 +3,5 @@
     <string name="population_label">Población: %1$s</string>
     <string name="cd_flag_image_name">Bandera de %1$s</string>
     <string name="cd_error_message">Algo salió mal.\nIntenta de nuevo más tarde</string>
+    <string name="cd_arrow_back">Ir a la pantalla anterior</string>
 </resources>
