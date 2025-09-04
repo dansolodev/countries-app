@@ -13,7 +13,7 @@ kspVersion = "2.0.21-1.0.25"
 gsonVersion = "2.13.1"
 retrofitVersion = "2.11.0"
 navigationVersion = "2.9.3"
-coilVersion = "3.3.0"
+coilVersion = "2.6.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -36,8 +36,7 @@ gson = { module = "com.google.code.gson:gson", version.ref ="gsonVersion" }
 retrofit = { module = "com.squareup.retrofit2:retrofit", version.ref ="retrofitVersion" }
 converter-gson = { module = "com.squareup.retrofit2:converter-gson", version.ref ="retrofitVersion" }
 navigation-compose = { module = "androidx.navigation:navigation-compose", version.ref = "navigationVersion" }
-coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coilVersion" }
-coil-network-okhttp = { module = "io.coil-kt.coil3:coil-network-okhttp", version.ref = "coilVersion" }
+coil-compose = { module = "io.coil-kt:coil-compose", version.ref = "coilVersion" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

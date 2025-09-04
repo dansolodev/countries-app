@@ -5,5 +5,5 @@ data class CountryModel(
     val flagSvg: String,
     val nameCommon: String,
     val nameOfficial: String,
-    val population: Long
+    val population: String
 )

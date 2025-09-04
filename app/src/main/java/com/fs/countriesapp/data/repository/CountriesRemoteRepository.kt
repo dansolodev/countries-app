@@ -22,9 +22,10 @@ class CountriesRemoteRepository @Inject constructor(
                 flagSvg = countryResponse.flags?.svg.orEmpty(),
                 nameCommon = countryResponse.name?.common.orEmpty(),
                 nameOfficial = countryResponse.name?.official.orEmpty(),
-                population = countryResponse.population ?: 0L
+                population = countryResponse.population.toString()
             )
-        }
+        }.sortedBy { it.nameOfficial }
+
         emit(countries)
     }.catch { exception ->
         throw exception
